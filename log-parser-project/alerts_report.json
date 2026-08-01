@@ -1,0 +1,25 @@
+[
+    {
+        "type": "Signature Match",
+        "line": 3,
+        "pattern": "' OR 1=1",
+        "raw_log": "10.0.0.45 - - [31/Jul/2026:10:01:00 +0000] \"GET /login.php?user=' OR 1=1 -- HTTP/1.1\" 200 4502"
+    },
+    {
+        "type": "Signature Match",
+        "line": 11,
+        "pattern": "<script>",
+        "raw_log": "172.16.0.5 - - [31/Jul/2026:10:03:00 +0000] \"GET /search?q=<script>alert(1)</script> HTTP/1.1\" 200 1200"
+    },
+    {
+        "type": "Signature Match",
+        "line": 13,
+        "pattern": "../",
+        "raw_log": "10.0.0.45 - - [31/Jul/2026:10:05:00 +0000] \"GET /../../etc/passwd HTTP/1.1\" 400 512"
+    },
+    {
+        "type": "Brute Force / Fuzzing",
+        "attacker_ip": "10.0.0.88",
+        "404_count": 6
+    }
+]
